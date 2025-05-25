@@ -1,75 +1,16 @@
-# Nuxt Minimal Starter
+# 🥗 FitMealAI
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**FitMealAI** is a personalized AI-powered meal planner designed to simplify daily nutrition.
 
-## Setup
+### ✅ What It Does
 
-Make sure to install dependencies:
+- Instantly generates customized meal plans using AI
+- Tailors suggestions based on:
+  - Diet type (e.g., vegan, keto, low-carb)
+  - Available ingredients
+  - Daily calorie goals
+- Works for users in USA, UK, Canada, and more
+- Designed with a clean, responsive, user-friendly interface
+- Helps users eat healthier, save time, and reduce meal stress
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+This project is privately developed and intended for commercial use.
