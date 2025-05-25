@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Mono:wght@400;700&display=swap");
+
+.font-display {
+	font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+		BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+		sans-serif;
+}
+.font-mono {
+	font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+		Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+	--color-primary: #16a34a; /* green-600 */
+	--color-primary-dark: #166534; /* green-700 */
+	--color-primary-light: #bbf7d0; /* green-100 */
+	--color-primary-bg: #f0fdf4; /* green-50 */
+	--color-accent: #22d3ee; /* teal-400 (example accent) */
+	--color-text: #1e293b; /* slate-800 */
+	--color-bg: #ffffff;
+	--color-border: #bbf7d0; /* green-100 */
+	--color-muted: #64748b; /* slate-400 */
+}
+
+.bg-primary {
+	background-color: var(--color-primary);
+}
+.bg-primary-dark {
+	background-color: var(--color-primary-dark);
+}
+.bg-primary-light {
+	background-color: var(--color-primary-light);
+}
+.bg-primary-bg {
+	background-color: var(--color-primary-bg);
+}
+.text-primary {
+	color: var(--color-primary);
+}
+.text-primary-dark {
+	color: var(--color-primary-dark);
+}
+.text-primary-light {
+	color: var(--color-primary-light);
+}
+.text-accent {
+	color: var(--color-accent);
+}
+.text-muted {
+	color: var(--color-muted);
+}
+.border-primary {
+	border-color: var(--color-primary);
+}
+.border-primary-light {
+	border-color: var(--color-primary-light);
+}
+.bg-gradient-green-white {
+	background-image: linear-gradient(
+		135deg,
+		var(--color-primary-light) 0%,
+		var(--color-primary-bg) 50%,
+		var(--color-bg) 100%
+	);
+}
+
+/* Example usage: bg-primary, text-primary, border-primary, etc. */
