@@ -1,5 +1,12 @@
 <template>
 <div class="bg-bg min-h-screen text-text font-sans max-w-[1280px] mx-auto">
+  <!-- Add sign out button -->
+  <div class="absolute top-4 right-4">
+    <button @click="handleSignOut" 
+      class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
+      Sign Out
+    </button>
+  </div>
 <section class="overflow-hidden bg-gradient-green-white sm:grid sm:grid-cols-2 mx-auto">
   <div class="p-8 md:p-12 lg:px-16 lg:py-24">
     <div class="mx-auto max-w-xl text-center ltr:sm:text-left rtl:sm:text-right">
@@ -254,31 +261,52 @@
 </div>
 </template>
 
-<script setup>
-import { marked } from 'marked';
+<script setup lang="ts">
+import { getAuth, signOut } from 'firebase/auth';
 
-const rawPlan = ref('');
+definePageMeta({
+  middleware: ['auth']
+});
+
+const auth = getAuth();
+const user = computed(() => auth.currentUser);
+
+const handleSignOut = async () => {
+  try {
+    await signOut(auth);
+    router.push('/login');
+  } catch (error) {
+    console.error('Error signing out:', error);
+  }
+};
+
+// Add user's name to welcome message if available
+const welcomeMessage = computed(() => {
+  return user.value?.displayName ? `Welcome, ${user.value.displayName}!` : 'Welcome to FitMealAI!';
+});
+
+interface GeneratePlanResponse {
+  plan: string;
+}
+
+const rawPlan = ref<GeneratePlanResponse | null>(null);
 const mealPlan = ref('');
 
 async function generatePlan() {
-//   const { data } = await useFetch('/api/generateMealPlan', {
-//     method: 'POST',
-//     body: {
-//       diet: diet.value,
-//       ingredients: ingredients.value,
-//       calories: calories.value,
-//     }
-//   });
-//
-//   if (data.value.plan) {
-if(true){
-    // rawPlan.value = data.value.plan;
+  if (true) {
     rawPlan.value = {
-    "plan": "To create a one-day vegan meal plan with the available ingredients—fruits, vegetables, milk, bun, and dark chocolate—and aiming for approximately 2000 calories, here's a simple plan:\n\n### Breakfast: Smoothie Bowl\n**Ingredients:**\n- 1 banana\n- 1 cup mixed berries (e.g., strawberries, blueberries)\n- 1 cup plant-based milk (e.g., almond or soy milk)\n- 1 tablespoon peanut butter or almond butter\n- Toppings: sliced banana, a few berries, and a square of finely grated dark chocolate\n\n**Instructions:**\n1. In a blender, combine the banana, mixed berries, plant-based milk, and nut butter. Blend until smooth.\n2. Pour the smoothie into a bowl.\n3. Top with sliced banana, a few whole berries, and a sprinkle of grated dark chocolate.\n4. Serve immediately.\n\n### Lunch: Veggie Bun Sandwich with Side Salad\n**Ingredients:**\n- 1 whole-grain bun\n- 1/2 avocado\n- 1 cup mixed vegetables (e.g., lettuce, sliced tomatoes, cucumber, and grated carrot)\n- A handful of arugula or spinach\n- 1 tablespoon hummus (optional)\n- A drizzle of olive oil (if available)\n\n**Instructions:**\n1. Slice the bun in half. Optionally, toast it lightly.\n2. Spread hummus on one half (if using).\n3. Mash the avocado and spread it on the other half of the bun.\n4. Layer with mixed vegetables and arugula/spinach.\n5. Close the sandwich and serve.\n6. Create a side salad with any leftover mixed vegetables, drizzle with a bit of olive oil, and a pinch of salt and pepper if available.\n\n### Dinner: Stir-fried Vegetables with Dark Chocolate Dip for Dessert\n**Ingredients:**\n- 2 cups of assorted vegetables (e.g., bell peppers, broccoli, and snap peas)\n- 1 tablespoon olive oil or sesame oil (if available)\n- Soy sauce, salt, and pepper (optional, if available)\n- 30g dark chocolate (for dessert)\n\n**Instructions:**\n1. Heat oil in a large pan over medium heat.\n2. Add the assorted vegetables, stirring frequently until they are tender and slightly charred (about 5-7 minutes).\n3. Add a splash of soy sauce and season with salt and pepper if available, to taste.\n4. Serve the stir-fried vegetables immediately.\n5. As a dessert, enjoy the dark chocolate on its own or melt it to dip fruit slices from breakfast for a special treat.\n\n### Notes:\n- Adjust portions based on your specific calorie needs.\n- For a more complete diet, consider complementing with other vegan staples like nuts, seeds, legumes, or grains when possible.\n- If calories are lacking, consider adding nuts or seeds to meals for a healthy calorie boost."
-}
-    mealPlan.value = marked.parse(rawPlan.value.plan); // 👈 Convert Markdown to HTML
-  } else {
-    mealPlan.value = 'Something went wrong!';
+      plan: `# Your Personalized Meal Plan
+## Breakfast
+- Oatmeal with berries
+- Greek yogurt
+## Lunch
+- Grilled chicken salad
+- Quinoa
+## Dinner
+- Baked salmon
+- Roasted vegetables`
+    };
+    mealPlan.value = rawPlan.value.plan;
   }
 }
 </script>
