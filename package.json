@@ -16,7 +16,7 @@
     "axios": "^1.9.0",
     "firebase": "^11.8.1",
     "marked": "^15.0.12",
-    "nodemailer": "^7.0.3",
+    "nodemailer": "^7.0.11",
     "nuxt": "^3.17.4",
     "openai": "^4.103.0",
     "tailwindcss": "^4.1.7",
