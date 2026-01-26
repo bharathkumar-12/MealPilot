@@ -14,17 +14,17 @@ Get personalized meal recommendations in seconds. Simply describe your goals, pr
 
 ## Features
 
-| Feature | Description |
-|---------|-------------|
-| **AI-Powered** | Intelligent meal recommendations using GPT-4o with contextual understanding |
-| **Demo Mode** | Works without API key — shows sample results with clear "Demo Mode" indicators |
-| **Instant Results** | Get complete meal plans in seconds, not hours of research |
-| **Goal-Focused** | Weight loss, muscle gain, maintenance, energy — adapts to your needs |
-| **Budget Aware** | Specify your budget and get meals that fit your wallet |
-| **Time Conscious** | Quick meals for busy days, or leisurely cooking when you have time |
-| **Context Chips** | One-click filters for vegetarian, high-protein, quick meals, and more |
-| **Query History** | Local storage keeps your past queries — no account needed |
-| **Privacy First** | No accounts, no tracking, no database — everything stays on your device |
+| Feature             | Description                                                                    |
+| ------------------- | ------------------------------------------------------------------------------ |
+| **AI-Powered**      | Intelligent meal recommendations using GPT-4o with contextual understanding    |
+| **Demo Mode**       | Works without API key — shows sample results with clear "Demo Mode" indicators |
+| **Instant Results** | Get complete meal plans in seconds, not hours of research                      |
+| **Goal-Focused**    | Weight loss, muscle gain, maintenance, energy — adapts to your needs           |
+| **Budget Aware**    | Specify your budget and get meals that fit your wallet                         |
+| **Time Conscious**  | Quick meals for busy days, or leisurely cooking when you have time             |
+| **Context Chips**   | One-click filters for vegetarian, high-protein, quick meals, and more          |
+| **Query History**   | Local storage keeps your past queries — no account needed                      |
+| **Privacy First**   | No accounts, no tracking, no database — everything stays on your device        |
 
 ---
 
@@ -45,15 +45,15 @@ No 401 errors, no broken UI — just a smooth experience.
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| **Framework** | [Nuxt 3](https://nuxt.com/) (Vue 3 + Nitro) |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) with custom design tokens |
-| **AI** | [OpenAI GPT-4o](https://openai.com/) with structured JSON responses |
-| **Language** | TypeScript (strict mode) |
-| **State** | Vue Reactivity + Local Storage |
-| **Build** | Vite |
-| **Server** | Nitro (edge-ready) |
+| Layer         | Technology                                                            |
+| ------------- | --------------------------------------------------------------------- |
+| **Framework** | [Nuxt 3](https://nuxt.com/) (Vue 3 + Nitro)                           |
+| **Styling**   | [Tailwind CSS v4](https://tailwindcss.com/) with custom design tokens |
+| **AI**        | [OpenAI GPT-4o](https://openai.com/) with structured JSON responses   |
+| **Language**  | TypeScript (strict mode)                                              |
+| **State**     | Vue Reactivity + Local Storage                                        |
+| **Build**     | Vite                                                                  |
+| **Server**    | Nitro (edge-ready)                                                    |
 
 ---
 
@@ -90,8 +90,8 @@ Open **http://localhost:3000** in your browser.
 
 ## Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
+| Variable         | Description                               | Required                        |
+| ---------------- | ----------------------------------------- | ------------------------------- |
 | `OPENAI_API_KEY` | Your OpenAI API key for real AI responses | No (demo mode works without it) |
 
 ### Getting an API Key
@@ -141,11 +141,10 @@ MealPilot/
 ### POST `/api/ai/chat`
 
 **Request:**
+
 ```json
 {
-  "messages": [
-    { "role": "user", "content": "Plan a high-protein breakfast" }
-  ],
+  "messages": [{ "role": "user", "content": "Plan a high-protein breakfast" }],
   "context": {
     "goal": "muscle_gain",
     "time": "quick",
@@ -155,6 +154,7 @@ MealPilot/
 ```
 
 **Response:**
+
 ```json
 {
   "mock": false,
@@ -171,9 +171,7 @@ MealPilot/
         "tags": ["quick", "protein"]
       }
     ],
-    "insights": [
-      { "label": "Protein", "value": "32g", "trend": "up" }
-    ],
+    "insights": [{ "label": "Protein", "value": "32g", "trend": "up" }],
     "followUp": ["Show me lunch ideas", "Add vegan options"]
   }
 }
@@ -181,12 +179,12 @@ MealPilot/
 
 ### Response Types
 
-| Type | Description |
-|------|-------------|
-| `meal_plan` | Full meal suggestions with nutritional info |
-| `insight` | Nutritional analysis and recommendations |
-| `explanation` | Educational content about nutrition |
-| `conversation` | General Q&A responses |
+| Type           | Description                                 |
+| -------------- | ------------------------------------------- |
+| `meal_plan`    | Full meal suggestions with nutritional info |
+| `insight`      | Nutritional analysis and recommendations    |
+| `explanation`  | Educational content about nutrition         |
+| `conversation` | General Q&A responses                       |
 
 ---
 
@@ -213,12 +211,12 @@ ai.clearConversation()                    // Reset chat
 ### `useHistory` Composable
 
 ```typescript
-const history = useHistory()
+const history = useHistory();
 
-history.entries    // Ref<HistoryEntry[]> - past queries
-history.load()     // Load from localStorage
-history.remove(id) // Delete an entry
-history.clear()    // Clear all history
+history.entries; // Ref<HistoryEntry[]> - past queries
+history.load(); // Load from localStorage
+history.remove(id); // Delete an entry
+history.clear(); // Clear all history
 ```
 
 ---
@@ -227,12 +225,12 @@ history.clear()    // Clear all history
 
 ### Color Palette
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--color-primary` | `#16a34a` (green-600) | Primary actions, brand |
-| `--color-accent` | `#4285f4` (Google blue) | Links, accents |
-| `--color-muted` | `#5f6368` | Secondary text |
-| `--color-surface` | `#f8f9fa` | Card backgrounds |
+| Token             | Value                   | Usage                  |
+| ----------------- | ----------------------- | ---------------------- |
+| `--color-primary` | `#16a34a` (green-600)   | Primary actions, brand |
+| `--color-accent`  | `#4285f4` (Google blue) | Links, accents         |
+| `--color-muted`   | `#5f6368`               | Secondary text         |
+| `--color-surface` | `#f8f9fa`               | Card backgrounds       |
 
 ### Animations
 
