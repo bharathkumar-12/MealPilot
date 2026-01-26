@@ -1,4 +1,4 @@
-# FitMealAI
+# MealPilot
 
 An AI-powered meal planning UI that generates personalized plans with a clean, responsive experience.
 Built as a portfolio-grade showcase of modern frontend structure, usability, and smooth interaction flow.
