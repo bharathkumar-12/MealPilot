@@ -1,313 +1,297 @@
 <template>
-<div class="bg-bg min-h-screen text-text font-sans max-w-[1280px] mx-auto">
-  <!-- Add sign out button -->
-  <div class="absolute top-4 right-4">
-    <button @click="handleSignOut" 
-      class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
-      Sign Out
-    </button>
+  <div>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+      <div class="container-page py-16 md:py-24">
+        <div class="max-w-3xl mx-auto text-center">
+          <!-- Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-medium mb-6 animate-fade-in"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"
+              />
+            </svg>
+            Powered by AI
+          </div>
+
+          <!-- Headline -->
+          <h1
+            class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight animate-slide-up"
+          >
+            Meal planning,
+            <span class="text-green-600">reimagined</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p
+            class="mt-6 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto animate-slide-up stagger-1"
+          >
+            Get personalized meal recommendations in seconds. Just describe your
+            goals, preferences, or ask any nutrition question.
+          </p>
+
+          <!-- CTA -->
+          <div
+            class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up stagger-2"
+          >
+            <NuxtLink
+              to="/chat"
+              class="btn btn-primary text-base px-6 py-3 w-full sm:w-auto"
+            >
+              Start Planning Free
+            </NuxtLink>
+            <a
+              href="#how-it-works"
+              class="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1 transition"
+            >
+              See how it works
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Signal -->
+          <p class="mt-6 text-sm text-slate-400 animate-fade-in stagger-3">
+            No account required · Results in seconds · 100% private
+          </p>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="mt-16 max-w-2xl mx-auto animate-slide-up stagger-4">
+          <div
+            class="bg-slate-50 rounded-2xl border border-slate-100 p-6 shadow-sm"
+          >
+            <!-- Mock Chat Input -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 p-3 flex items-center gap-3"
+            >
+              <div class="flex-1 text-slate-400 text-sm">
+                "Plan a high-protein week of meals under $50..."
+              </div>
+              <div
+                class="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center"
+              >
+                <svg
+                  class="w-4 h-4 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Mock Response Preview -->
+            <div class="mt-4 grid sm:grid-cols-3 gap-3">
+              <div
+                v-for="i in 3"
+                :key="i"
+                class="bg-white rounded-lg p-3 border border-slate-100"
+              >
+                <div class="h-2 w-3/4 bg-slate-200 rounded"></div>
+                <div class="h-2 w-1/2 bg-slate-100 rounded mt-2"></div>
+                <div class="flex gap-1 mt-3">
+                  <div class="h-4 w-12 bg-green-100 rounded-full"></div>
+                  <div class="h-4 w-10 bg-slate-100 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-16 md:py-24 border-t border-slate-100">
+      <div class="container-page">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+            How it works
+          </h2>
+          <p class="mt-3 text-slate-600">Three simple steps to better meals</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div v-for="(step, i) in steps" :key="i" class="text-center">
+            <div
+              class="w-12 h-12 mx-auto bg-green-50 rounded-xl flex items-center justify-center mb-4"
+            >
+              <span class="text-lg font-bold text-green-600">{{ i + 1 }}</span>
+            </div>
+            <h3 class="font-semibold text-slate-900 mb-2">{{ step.title }}</h3>
+            <p class="text-sm text-slate-500">{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 md:py-24 bg-slate-50">
+      <div class="container-page">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+            Built for real life
+          </h2>
+          <p class="mt-3 text-slate-600">Features that actually matter</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div
+            v-for="feature in features"
+            :key="feature.title"
+            class="bg-white rounded-xl p-6 border border-slate-100 hover:border-green-200 transition"
+          >
+            <div
+              class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center mb-4 text-green-600"
+              v-html="feature.icon"
+            ></div>
+            <h3 class="font-semibold text-slate-900 mb-2">
+              {{ feature.title }}
+            </h3>
+            <p class="text-sm text-slate-500">{{ feature.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-24">
+      <div class="container-page">
+        <div class="max-w-2xl mx-auto text-center">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
+            Ready to simplify your meals?
+          </h2>
+          <p class="text-slate-600 mb-8">
+            Start planning smarter today. No signup required.
+          </p>
+          <NuxtLink
+            to="/chat"
+            class="btn btn-primary text-base px-8 py-3 inline-flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"
+              />
+            </svg>
+            Try MealPilot Now
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
   </div>
-<section class="overflow-hidden bg-gradient-green-white sm:grid sm:grid-cols-2 mx-auto">
-  <div class="p-8 md:p-12 lg:px-16 lg:py-24">
-    <div class="mx-auto max-w-xl text-center ltr:sm:text-left rtl:sm:text-right">
-      <h2 class="text-2xl font-bold text-text md:text-3xl">
-        
-        <span class="block">🍽️ Eat Smarter,</span>
-        <span class="block text-primary">Live Better</span>
-        <span class="block">with FitMealAI</span>
-      </h2>
-
-      <p class="hidden text-muted md:mt-4 md:block">
-        Take the stress out of daily meal planning. Instantly generate healthy, delicious meal plans tailored to your goals, dietary needs, and what’s in your kitchen.
-      </p>
-
-      <div class="mt-4 md:mt-8">
-        <a
-          href="#"
-          class="inline-block rounded-sm bg-primary px-12 py-3 text-sm font-medium text-white transition hover:bg-primary-dark focus:ring-3 focus:ring-accent focus:outline-hidden"
-        >
-          Get Started Today
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <img
-    alt=""
-    src="/images/hero.png"
-    class="h-56 w-full object-cover sm:h-full rotate-180"
-  />
-</section>
-
-  <!-- Features Section -->
-  <section id="features" class="py-16 md:py-24">
-    <div class="max-w-5xl mx-auto px-4 md:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-text">Why FitMealAI?</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-        <div class="p-7 bg-bg rounded-2xl border border-primary flex flex-col items-center hover:bg-primary-bg transition-all duration-200 group">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary-light mb-4 group-hover:bg-primary-bg transition">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 01-1.4 2.4H6a1.65 1.65 0 01-1.4-2.4l1.4-2.4V7a5 5 0 0110 0v5.6l1.4 2.4z"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-1 text-text">Truly Personalized Meal Plans</h3>
-          <p class="text-muted text-sm">Our AI crafts meal plans just for you—based on your goals, dietary needs, allergies, and even what’s in your fridge. No two plans are ever the same.</p>
-        </div>
-        <div class="p-7 bg-bg rounded-2xl border border-primary flex flex-col items-center hover:bg-primary-bg transition-all duration-200 group">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary-light mb-4 group-hover:bg-primary-bg transition">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m4 4h-1v-4h-1m-4 4h-1v-4h-1"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-1 text-text">Instant Results</h3>
-          <p class="text-muted text-sm">Get a full week’s meal plan in seconds. No more endless searching, scrolling, or decision fatigue—just healthy meals, instantly.</p>
-        </div>
-        <div class="p-7 bg-bg rounded-2xl border border-primary flex flex-col items-center hover:bg-primary-bg transition-all duration-200 group">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary-light mb-4 group-hover:bg-primary-bg transition">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h4l3 3"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-1 text-text">Nutritionist-Approved Recipes</h3>
-          <p class="text-muted text-sm">Every recipe is balanced, macro-friendly, and reviewed by nutrition experts—so you can eat with confidence and enjoy every bite.</p>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-center mt-10">
-        <div class="p-7 bg-bg rounded-2xl border border-primary flex flex-col items-center hover:bg-primary-bg transition-all duration-200 group">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary-light mb-4 group-hover:bg-primary-bg transition">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-1 text-text">Flexible & Inclusive</h3>
-          <p class="text-muted text-sm">Supports all major diets—vegan, keto, gluten-free, Mediterranean, and more. Update your preferences anytime.</p>
-        </div>
-        <div class="p-7 bg-bg rounded-2xl border border-primary flex flex-col items-center hover:bg-primary-bg transition-all duration-200 group">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary-light mb-4 group-hover:bg-primary-bg transition">
-            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-1 4V7a1 1 0 00-1-1h-3m-4 0H7a1 1 0 00-1 1v4"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-1 text-text">Mobile-First & Effortless</h3>
-          <p class="text-muted text-sm">Plan, shop, and cook from any device, anywhere. FitMealAI is designed for busy lives and works beautifully on mobile.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Benefits Section -->
-  <section class="py-16 px-4 md:py-24 md:px-6">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-text">Make Healthy Eating Effortless</h2>
-      <ul class="text-text text-base space-y-5 text-left inline-block mx-auto w-full max-w-xl">
-        <li class="flex items-start gap-3">
-          <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-light text-primary mt-1">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          </span>
-          <span>Save hours every week on meal planning and grocery shopping with instant, ready-to-use plans and smart shopping lists.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-light text-primary mt-1">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 13H5v-2h14v2z"/></svg>
-          </span>
-          <span>Reduce food waste by using what you already have—FitMealAI tailors plans to your pantry and preferences.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-light text-primary mt-1">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3"/></svg>
-          </span>
-          <span>Hit your health and fitness goals with confidence—every meal is balanced, nutritious, and designed for your needs.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-light text-primary mt-1">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17l4 4 4-4m-4-5v9"/></svg>
-          </span>
-          <span>Enjoy variety and taste—no more boring, repetitive meals. Discover new recipes and cuisines every week.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary-light text-primary mt-1">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v4a1 1 0 001 1h3m10 0h3a1 1 0 001-1V7m-1 4V7a1 1 0 00-1-1h-3m-4 0H7a1 1 0 00-1 1v4"/></svg>
-          </span>
-          <span>Stay on track, even with a busy lifestyle—FitMealAI works on any device and adapts to your schedule.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="py-16 px-4 md:py-24 md:px-6">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-text">What Our Users Say</h2>
-      <div class="space-y-8">
-        <div class="bg-bg rounded-xl border border-primary p-6 flex flex-col md:flex-row items-center gap-4 transition-all duration-200">
-          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-14 h-14 rounded-full mx-auto md:mx-0" alt="User testimonial" />
-          <div>
-            <p class="text-text text-base">“FitMealAI is a game changer! I finally eat healthy without the stress of planning.”</p>
-            <span class="text-xs text-muted">— Priya, London, UK</span>
-          </div>
-        </div>
-        <div class="bg-bg rounded-xl border border-primary p-6 flex flex-col md:flex-row items-center gap-4 transition-all duration-200">
-          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-14 h-14 rounded-full mx-auto md:mx-0" alt="User testimonial" />
-          <div>
-            <p class="text-text text-base">“I love how it adapts to my pantry and my goals. The Canadian recipes are spot on!”</p>
-            <span class="text-xs text-muted">— Alex, Toronto, Canada</span>
-          </div>
-        </div>
-        <div class="bg-bg rounded-xl border border-primary p-6 flex flex-col md:flex-row items-center gap-4 transition-all duration-200">
-          <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-14 h-14 rounded-full mx-auto md:mx-0" alt="User testimonial" />
-          <div>
-            <p class="text-text text-base">“As a busy professional, FitMealAI saves me time and keeps me on track.”</p>
-            <span class="text-xs text-muted">— Michael, New York, USA</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="py-16 px-4 md:py-24 md:px-6">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-text">Frequently Asked Questions</h2>
-      <div class="space-y-4">
-        <details class="bg-bg border border-primary rounded-xl p-5 group transition-all duration-200">
-          <summary class="font-semibold text-lg text-text cursor-pointer flex items-center justify-between">
-            How does FitMealAI personalize my meal plans?
-            <span class="ml-2 text-primary">+</span>
-          </summary>
-          <div class="mt-3 text-muted text-base">
-            FitMealAI uses your dietary preferences, health goals, allergies, and even your pantry ingredients to generate unique, balanced meal plans just for you. No two plans are ever the same!
-          </div>
-        </details>
-        <details class="bg-bg border border-primary rounded-xl p-5 group transition-all duration-200">
-          <summary class="font-semibold text-lg text-text cursor-pointer flex items-center justify-between">
-            Can I use FitMealAI on my phone?
-            <span class="ml-2 text-primary">+</span>
-          </summary>
-          <div class="mt-3 text-muted text-base">
-            Absolutely! FitMealAI is fully responsive and works beautifully on any device—mobile, tablet, or desktop.
-          </div>
-        </details>
-        <details class="bg-bg border border-primary rounded-xl p-5 group transition-all duration-200">
-          <summary class="font-semibold text-lg text-text cursor-pointer flex items-center justify-between">
-            What diets and allergies are supported?
-            <span class="ml-2 text-primary">+</span>
-          </summary>
-          <div class="mt-3 text-muted text-base">
-            We support all major diets (vegan, keto, gluten-free, Mediterranean, and more) and can exclude common allergens. You can update your preferences anytime.
-          </div>
-        </details>
-        <details class="bg-bg border border-primary rounded-xl p-5 group transition-all duration-200">
-          <summary class="font-semibold text-lg text-text cursor-pointer flex items-center justify-between">
-            Can I cancel or change my plan anytime?
-            <span class="ml-2 text-primary">+</span>
-          </summary>
-          <div class="mt-3 text-muted text-base">
-            Yes! You can upgrade, downgrade, or cancel your subscription at any time—no questions asked.
-          </div>
-        </details>
-        <details class="bg-bg border border-primary rounded-xl p-5 group transition-all duration-200">
-          <summary class="font-semibold text-lg text-text cursor-pointer flex items-center justify-between">
-            Is my data private and secure?
-            <span class="ml-2 text-primary">+</span>
-          </summary>
-          <div class="mt-3 text-muted text-base">
-            Your privacy is our top priority. We use industry-standard encryption and never share your data with third parties.
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section id="pricing" class="py-16 px-4 md:py-24 md:px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6 text-text">Simple, Transparent Pricing</h2>
-      <div class="flex flex-col md:flex-row justify-center gap-8 mt-8">
-        <div class="bg-primary-bg border border-primary-light rounded-2xl p-8 flex-1 flex flex-col items-center justify-between transition-all duration-200 animate-fade-in-up group">
-          <h3 class="font-bold text-xl mb-2 text-text">Free Plan</h3>
-          <p class="text-text mb-4">Try personalized meal plans at no cost. Perfect for getting started and exploring our core features.</p>
-          <span class="block text-3xl font-bold text-primary-dark mb-4">$0</span>
-          <ul class="text-muted text-sm mb-6 space-y-2 text-left w-full max-w-xs mx-auto">
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> 3 AI-generated meal plans/month</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Basic dietary preferences</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Email support</li>
-          </ul>
-          <button class="w-full bg-primary hover:bg-primary-dark focus:ring-4 focus:ring-primary-light text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all duration-200 text-lg font-display animate-fade-in-up group-hover:scale-105 mt-4">Start Free</button>
-        </div>
-        <div class="bg-bg border border-primary rounded-2xl p-8 flex-1 flex flex-col items-center relative animate-fade-in-up group">
-          <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full">Most Popular</span>
-          <h3 class="font-bold text-xl mb-2 text-text">Pro Plan</h3>
-          <p class="text-text mb-4">Unlock advanced features, unlimited plans, and priority support for your health journey.</p>
-          <span class="block text-3xl font-bold text-primary-dark mb-4">$9<span class="text-base font-normal">/month</span></span>
-          <ul class="text-muted text-sm mb-6 space-y-2 text-left w-full max-w-xs mx-auto">
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Unlimited meal plans</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Advanced dietary & allergy filters</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Smart shopping lists</li>
-            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Priority email support</li>
-          </ul>
-          <button class="w-full bg-primary-dark hover:bg-primary focus:ring-4 focus:ring-primary-light text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all duration-200 text-lg font-display animate-fade-in-up group-hover:scale-105 mt-4">Go Pro</button>
-        </div>
-      </div>
-      <div class="mt-8 flex flex-col md:flex-row justify-center gap-4 animate-fade-in-up">
-        <a href="#" class="inline-block text-primary-dark underline text-base hover:text-primary transition font-semibold">Compare Plans</a>
-        <a href="/contact" class="inline-block text-primary-dark underline text-base hover:text-primary transition font-semibold">Contact Sales</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Consistent CTA Section -->
-  <section class="py-20 px-4 md:py-28 md:px-6">
-    <div class="max-w-2xl mx-auto text-center">
-      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">Ready to Eat Smarter?</h2>
-      <p class="text-text text-lg md:text-xl mb-10">Join thousands of users making healthy eating easy and enjoyable.</p>
-      <div class="flex flex-col md:flex-row justify-center gap-4">
-        <button class="bg-primary hover:bg-primary-dark focus:ring-4 focus:ring-primary-light text-white font-bold py-4 px-8 rounded-xl border border-primary text-lg font-display animate-fade-in-up md:w-auto w-full group-hover:scale-105">Start Your Free Plan</button>
-        <button class="bg-bg border border-primary-dark text-primary-dark hover:bg-primary-bg focus:ring-4 focus:ring-primary-light font-bold py-4 px-8 rounded-xl border text-lg font-display animate-fade-in-up md:w-auto w-full group-hover:scale-105">See a Sample Plan</button>
-      </div>
-    </div>
-  </section>
-
-  
-</div>
 </template>
 
 <script setup lang="ts">
-import { getAuth, signOut } from 'firebase/auth';
+  const steps = [
+    {
+      title: 'Describe your needs',
+      description:
+        'Tell us your goals, dietary preferences, budget, or what ingredients you have.',
+    },
+    {
+      title: 'Get instant recommendations',
+      description:
+        'Our AI generates personalized meal plans with nutritional insights.',
+    },
+    {
+      title: 'Cook & enjoy',
+      description: 'Follow simple suggestions tailored to your lifestyle.',
+    },
+  ];
 
-definePageMeta({
-  middleware: ['auth']
-});
+  const iconBolt =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>';
+  const iconTarget =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></svg>';
+  const iconCurrency =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+  const iconClock =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+  const iconShield =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>';
+  const iconSparkle =
+    '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>';
 
-const auth = getAuth();
-const user = computed(() => auth.currentUser);
+  const features = [
+    {
+      icon: iconBolt,
+      title: 'Instant Results',
+      description:
+        'Get meal recommendations in seconds, not hours of research.',
+    },
+    {
+      icon: iconTarget,
+      title: 'Goal-Focused',
+      description:
+        'Whether weight loss, muscle gain, or maintenance—we adapt to you.',
+    },
+    {
+      icon: iconCurrency,
+      title: 'Budget Aware',
+      description: 'Specify your budget and get meals that fit your wallet.',
+    },
+    {
+      icon: iconClock,
+      title: 'Time Conscious',
+      description:
+        'Quick meals for busy days, or leisurely cooking when you have time.',
+    },
+    {
+      icon: iconShield,
+      title: 'Privacy First',
+      description: 'No accounts, no tracking. Your data stays on your device.',
+    },
+    {
+      icon: iconSparkle,
+      title: 'Always Learning',
+      description:
+        'Our AI improves with every interaction to serve you better.',
+    },
+  ];
 
-const handleSignOut = async () => {
-  try {
-    await signOut(auth);
-    router.push('/login');
-  } catch (error) {
-    console.error('Error signing out:', error);
-  }
-};
-
-// Add user's name to welcome message if available
-const welcomeMessage = computed(() => {
-  return user.value?.displayName ? `Welcome, ${user.value.displayName}!` : 'Welcome to FitMealAI!';
-});
-
-interface GeneratePlanResponse {
-  plan: string;
-}
-
-const rawPlan = ref<GeneratePlanResponse | null>(null);
-const mealPlan = ref('');
-
-async function generatePlan() {
-  if (true) {
-    rawPlan.value = {
-      plan: `# Your Personalized Meal Plan
-## Breakfast
-- Oatmeal with berries
-- Greek yogurt
-## Lunch
-- Grilled chicken salad
-- Quinoa
-## Dinner
-- Baked salmon
-- Roasted vegetables`
-    };
-    mealPlan.value = rawPlan.value.plan;
-  }
-}
+  useHead({
+    title: 'MealPilot — AI Meal Planning',
+    meta: [
+      {
+        name: 'description',
+        content:
+          'Get personalized meal recommendations powered by AI. Plan smarter, eat better.',
+      },
+    ],
+  });
 </script>
-

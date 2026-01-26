@@ -1,26 +1,34 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from '@tailwindcss/vite';
+
 export default defineNuxtConfig({
-	compatibilityDate: "2025-05-15",
-	devtools: { enabled: true },
-	css: ["~/assets/css/main.css"],
-	vite: {
-		plugins: [tailwindcss()],
-	},
-	typescript: {
-		strict: true,
-		typeCheck: true,
-	},
-	runtimeConfig: {
-		OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-		MONGODB_URI: process.env.MONGODB_URI,
-		public: {
-			FIREBASE_API_KEY: process.env.FIREBASE_API_KEY,
-			FIREBASE_AUTH_DOMAIN: process.env.FIREBASE_AUTH_DOMAIN,
-			FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
-			FIREBASE_STORAGE_BUCKET: process.env.FIREBASE_STORAGE_BUCKET,
-			FIREBASE_MESSAGING_SENDER_ID: process.env.FIREBASE_MESSAGING_SENDER_ID,
-			FIREBASE_APP_ID: process.env.FIREBASE_APP_ID,
-		},
-	},
+  compatibilityDate: '2025-05-15',
+  devtools: { enabled: true },
+  css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  typescript: {
+    strict: true,
+    typeCheck: true,
+  },
+  runtimeConfig: {
+    // Server-side only
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+  },
+  app: {
+    head: {
+      title: 'MealPilot — AI Meal Planning',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          name: 'description',
+          content:
+            'Get personalized meal recommendations powered by AI. Plan smarter, eat better.',
+        },
+      ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    },
+  },
 });

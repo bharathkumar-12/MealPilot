@@ -1,68 +1,204 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Mono:wght@400;700&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Mono:wght@400;700&display=swap');
+@import 'tailwindcss';
 
 .font-display {
-	font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
-		BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-		sans-serif;
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    'Noto Sans',
+    sans-serif;
 }
 .font-mono {
-	font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-		Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:
+    'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
 }
 
 :root {
-	--color-primary: #16a34a; /* green-600 */
-	--color-primary-dark: #166534; /* green-700 */
-	--color-primary-light: #bbf7d0; /* green-100 */
-	--color-primary-bg: #f0fdf4; /* green-50 */
-	--color-accent: #22d3ee; /* teal-400 (example accent) */
-	--color-text: #1e293b; /* slate-800 */
-	--color-bg: #ffffff;
-	--color-border: #bbf7d0; /* green-100 */
-	--color-muted: #64748b; /* slate-400 */
+  --color-primary: #16a34a; /* green-600 */
+  --color-primary-dark: #166534; /* green-700 */
+  --color-primary-light: #bbf7d0; /* green-100 */
+  --color-primary-bg: #f0fdf4; /* green-50 */
+  --color-accent: #4285f4; /* Google blue */
+  --color-text: #1e293b; /* slate-800 */
+  --color-bg: #ffffff;
+  --color-border: #bbf7d0; /* green-100 */
+  --color-muted: #5f6368; /* Google gray */
+  --color-surface: #f8f9fa; /* Google surface */
+  --color-divider: #e8eaed;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family:
+      'Inter',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      'Noto Sans',
+      sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  [role='button']:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.6);
+    outline-offset: 3px;
+  }
 }
 
 .bg-primary {
-	background-color: var(--color-primary);
+  background-color: var(--color-primary);
 }
 .bg-primary-dark {
-	background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-dark);
 }
 .bg-primary-light {
-	background-color: var(--color-primary-light);
+  background-color: var(--color-primary-light);
 }
 .bg-primary-bg {
-	background-color: var(--color-primary-bg);
+  background-color: var(--color-primary-bg);
+}
+.bg-bg {
+  background-color: var(--color-bg);
 }
 .text-primary {
-	color: var(--color-primary);
+  color: var(--color-primary);
 }
 .text-primary-dark {
-	color: var(--color-primary-dark);
+  color: var(--color-primary-dark);
 }
 .text-primary-light {
-	color: var(--color-primary-light);
+  color: var(--color-primary-light);
 }
 .text-accent {
-	color: var(--color-accent);
+  color: var(--color-accent);
 }
 .text-muted {
-	color: var(--color-muted);
+  color: var(--color-muted);
+}
+.text-text {
+  color: var(--color-text);
 }
 .border-primary {
-	border-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 .border-primary-light {
-	border-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
 }
 .bg-gradient-green-white {
-	background-image: linear-gradient(
-		135deg,
-		var(--color-primary-light) 0%,
-		var(--color-primary-bg) 50%,
-		var(--color-bg) 100%
-	);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary-bg) 50%,
+    var(--color-bg) 100%
+  );
 }
 
-/* Example usage: bg-primary, text-primary, border-primary, etc. */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-green-100 bg-white shadow-sm;
+  }
+  .card-soft {
+    @apply rounded-2xl border border-green-100 bg-green-50/70 shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition;
+  }
+  .btn-primary {
+    @apply bg-green-600 text-white hover:bg-green-700;
+  }
+  .btn-outline {
+    @apply border border-green-200 text-green-700 hover:border-green-300 hover:bg-green-50;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base placeholder:text-slate-400 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100 transition;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700;
+  }
+  .chip-active {
+    @apply bg-green-100 text-green-800;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-slate-200;
+  }
+  .trend-up {
+    @apply text-green-600;
+  }
+  .trend-down {
+    @apply text-red-500;
+  }
+  .trend-neutral {
+    @apply text-slate-500;
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+.stagger-4 {
+  animation-delay: 0.2s;
+}
