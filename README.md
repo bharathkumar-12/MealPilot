@@ -335,3 +335,9 @@ MIT
   <br>
   Built with Nuxt 3 + Vue 3 + Tailwind CSS + OpenAI
 </p>
+
+---
+
+## Maintenance
+
+Last maintenance update: <!--LAST_UPDATED-->2026-05-19<!--/LAST_UPDATED-->
