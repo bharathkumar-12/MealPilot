@@ -67,20 +67,26 @@ No 401 errors, no broken UI — just a smooth experience.
 ### Installation
 
 ```bash
+
 # Clone the repository
+
 git clone https://github.com/yourusername/mealpilot.git
 cd mealpilot
 
 # Install dependencies
+
 npm install
 
 # Set up environment variables
+
 cp .env.example .env
 
 # (Optional) Add your OpenAI API key to .env
+
 # Without it, the app runs in demo mode
 
 # Start development server
+
 npm run dev
 ```
 
@@ -112,26 +118,38 @@ MealPilot/
 ├── assets/
 │   └── css/
 │       └── main.css          # Global styles, Tailwind imports, animations
+
 ├── composables/
 │   ├── useAI.ts              # AI chat composable (messages, context, mock mode)
+
 │   └── useHistory.ts         # Local storage history management
+
 ├── layouts/
 │   └── default.vue           # Main app layout with header/footer
+
 ├── pages/
 │   ├── index.vue             # Landing page with hero & features
+
 │   ├── chat.vue              # AI chat interface with context chips
+
 │   └── history.vue           # Query history browser
+
 ├── server/
 │   └── api/
 │       └── ai/
 │           └── chat.post.ts  # AI endpoint (OpenAI + mock fallback)
+
 ├── types/
 │   └── ai.ts                 # TypeScript interfaces for AI responses
+
 ├── public/                   # Static assets
+
 ├── nuxt.config.ts            # Nuxt configuration
+
 ├── package.json
 ├── tsconfig.json
 └── .env.example              # Environment template
+
 ```
 
 ---
@@ -257,10 +275,15 @@ history.clear(); // Clear all history
 
 ```bash
 npm run dev        # Start development server (http://localhost:3000)
+
 npm run build      # Build for production
+
 npm run preview    # Preview production build locally
+
 npm run generate   # Generate static site
+
 npm run postinstall # Regenerate Nuxt types
+
 ```
 
 ---
@@ -287,7 +310,9 @@ node .output/server/index.mjs
 
 ```bash
 npm run generate
+
 # Deploy .output/public/ to any static host
+
 ```
 
 ---
