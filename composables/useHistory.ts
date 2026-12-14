@@ -1,39 +1,21 @@
-import type { HistoryEntry } from '~/types/ai';
+import type { HistoryEntry } from '~/types/app';
 
-export const useHistory = () => {
-  const entries = ref<HistoryEntry[]>([]);
+export function useHistory() {
+  const entries = useHistoryState();
 
-  const load = () => {
-    if (!process.client) return;
-    try {
-      entries.value = JSON.parse(
-        localStorage.getItem('mealpilot_history') || '[]',
-      );
-    } catch {
-      entries.value = [];
-    }
+  function add(query: string, title: string) {
+    const entry: HistoryEntry = { id: crypto.randomUUID(), query, title, timestamp: Date.now() };
+    const withoutDupes = entries.value.filter((e) => e.query.toLowerCase() !== query.toLowerCase());
+    entries.value = [entry, ...withoutDupes].slice(0, 30);
+  }
+
+  const remove = (id: string) => {
+    entries.value = entries.value.filter((e) => e.id !== id);
   };
 
   const clear = () => {
     entries.value = [];
-    if (process.client) {
-      localStorage.removeItem('mealpilot_history');
-    }
   };
 
-  const remove = (id: string) => {
-    entries.value = entries.value.filter((e) => e.id !== id);
-    if (process.client) {
-      localStorage.setItem('mealpilot_history', JSON.stringify(entries.value));
-    }
-  };
-
-  onMounted(load);
-
-  return {
-    entries,
-    load,
-    clear,
-    remove,
-  };
-};
+  return { entries, add, remove, clear };
+}

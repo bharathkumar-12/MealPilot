@@ -1,204 +1,191 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Fira+Mono:wght@400;700&display=swap');
 @import 'tailwindcss';
 
-.font-display {
-  font-family:
-    'Inter',
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    'Noto Sans',
-    sans-serif;
-}
-.font-mono {
-  font-family:
-    'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
-}
+/*
+ * MealPilot design tokens.
+ * Warm "paper" surfaces, deep-green ink and a single tomato accent. Text colors
+ * are tuned for WCAG AA contrast on the paper background.
+ */
+@theme {
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-:root {
-  --color-primary: #16a34a; /* green-600 */
-  --color-primary-dark: #166534; /* green-700 */
-  --color-primary-light: #bbf7d0; /* green-100 */
-  --color-primary-bg: #f0fdf4; /* green-50 */
-  --color-accent: #4285f4; /* Google blue */
-  --color-text: #1e293b; /* slate-800 */
-  --color-bg: #ffffff;
-  --color-border: #bbf7d0; /* green-100 */
-  --color-muted: #5f6368; /* Google gray */
-  --color-surface: #f8f9fa; /* Google surface */
-  --color-divider: #e8eaed;
+  --color-paper: #fbf8f2;
+  --color-paper-2: #f5efe3;
+  --color-paper-3: #e9e0cf;
+  --color-line: #e4dac6;
+
+  --color-ink: #1b2620;
+  --color-ink-2: #44514a;
+  --color-ink-3: #5f6b63;
+
+  --color-moss: #2e5a3c;
+  --color-moss-dark: #234530;
+  --color-moss-soft: #dfeadd;
+
+  --color-tomato: #bf3f26;
+  --color-tomato-soft: #fbe5dc;
+
+  --color-butter: #e9b949;
+  --color-butter-soft: #faf0cd;
+
+  --shadow-card: 0 1px 0 rgb(27 38 32 / 0.04), 0 8px 24px -12px rgb(27 38 32 / 0.18);
+  --shadow-pop: 0 2px 4px rgb(27 38 32 / 0.06), 0 24px 48px -16px rgb(27 38 32 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-family:
-      'Inter',
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      'Helvetica Neue',
-      Arial,
-      'Noto Sans',
-      sans-serif;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
-  img,
-  video {
-    max-width: 100%;
-    height: auto;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
-  a:focus-visible,
-  button:focus-visible,
-  [role='button']:focus-visible {
-    outline: 2px solid rgba(34, 211, 238, 0.6);
-    outline-offset: 3px;
+  p {
+    text-wrap: pretty;
   }
-}
-
-.bg-primary {
-  background-color: var(--color-primary);
-}
-.bg-primary-dark {
-  background-color: var(--color-primary-dark);
-}
-.bg-primary-light {
-  background-color: var(--color-primary-light);
-}
-.bg-primary-bg {
-  background-color: var(--color-primary-bg);
-}
-.bg-bg {
-  background-color: var(--color-bg);
-}
-.text-primary {
-  color: var(--color-primary);
-}
-.text-primary-dark {
-  color: var(--color-primary-dark);
-}
-.text-primary-light {
-  color: var(--color-primary-light);
-}
-.text-accent {
-  color: var(--color-accent);
-}
-.text-muted {
-  color: var(--color-muted);
-}
-.text-text {
-  color: var(--color-text);
-}
-.border-primary {
-  border-color: var(--color-primary);
-}
-.border-primary-light {
-  border-color: var(--color-primary-light);
-}
-.bg-gradient-green-white {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-primary-light) 0%,
-    var(--color-primary-bg) 50%,
-    var(--color-bg) 100%
-  );
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-butter-soft);
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(27 38 32 / 0.45);
+    backdrop-filter: blur(3px);
+  }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[84rem] px-4 sm:px-6 lg:px-10;
   }
-  .card {
-    @apply rounded-2xl border border-green-100 bg-white shadow-sm;
+
+  .surface {
+    @apply rounded-2xl border border-line bg-white shadow-card;
   }
-  .card-soft {
-    @apply rounded-2xl border border-green-100 bg-green-50/70 shadow-sm;
+  .surface-soft {
+    @apply rounded-2xl border border-line bg-paper-2;
   }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-green-600 text-white hover:bg-green-700;
+    @apply bg-moss text-white hover:bg-moss-dark active:translate-y-px;
   }
-  .btn-outline {
-    @apply border border-green-200 text-green-700 hover:border-green-300 hover:bg-green-50;
+  .btn-accent {
+    @apply bg-tomato text-white hover:brightness-95 active:translate-y-px;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:border-ink-3/40 hover:bg-paper-2;
   }
   .btn-ghost {
-    @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+    @apply text-ink-2 hover:bg-paper-2 hover:text-ink;
   }
-  .input-field {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base placeholder:text-slate-400 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100 transition;
+  .btn-sm {
+    @apply min-h-8 px-3.5 text-[0.8125rem];
   }
+
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-full text-ink-2 transition hover:bg-paper-2 hover:text-ink disabled:opacity-40;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 transition focus:border-moss focus:ring-2 focus:ring-moss/20 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-ink-2 uppercase;
+  }
+
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700;
+    @apply inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-[0.8125rem] font-medium text-ink-2 transition hover:border-ink-3/40 hover:text-ink;
   }
-  .chip-active {
-    @apply bg-green-100 text-green-800;
+  .chip[aria-pressed='true'],
+  .chip[aria-selected='true'] {
+    @apply border-moss bg-moss text-white hover:text-white;
   }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-paper-2 px-2 py-0.5 text-[0.6875rem] font-medium text-ink-2;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-moss uppercase;
+  }
+
   .skeleton {
-    @apply animate-pulse rounded-lg bg-slate-200;
-  }
-  .trend-up {
-    @apply text-green-600;
-  }
-  .trend-down {
-    @apply text-red-500;
-  }
-  .trend-neutral {
-    @apply text-slate-500;
+    @apply animate-pulse rounded-lg bg-paper-3/70;
   }
 }
 
-/* Animations */
-@keyframes fade-in {
+/* Motion: subtle, and fully disabled for people who ask for less. */
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-@keyframes slide-up {
+@keyframes pop {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: scale(0.97) translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1) translateY(0);
   }
 }
-.animate-fade-in {
-  animation: fade-in 0.3s ease-out forwards;
+.rise {
+  animation: rise 0.5s var(--ease-out-soft) both;
 }
-.animate-slide-up {
-  animation: slide-up 0.4s ease-out forwards;
+.pop {
+  animation: pop 0.22s var(--ease-out-soft) both;
 }
-.stagger-1 {
-  animation-delay: 0.05s;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
-.stagger-2 {
-  animation-delay: 0.1s;
-}
-.stagger-3 {
-  animation-delay: 0.15s;
-}
-.stagger-4 {
-  animation-delay: 0.2s;
+
+/* Print: the shopping list should print cleanly. */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
 }

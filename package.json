@@ -7,7 +7,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.7",
@@ -18,9 +20,10 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@nuxt/types": "^2.18.1",
-    "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^22.15.29",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2",
     "vue-tsc": "^2.2.10"
-  }
+  },
+  "description": "Plan a week of meals around your goals, get a grocery list sorted by aisle, and ask an assistant for ideas."
 }

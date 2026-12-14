@@ -1,190 +1,159 @@
 import OpenAI from 'openai';
+import { RECIPES, RECIPES_BY_ID } from '~~/data/recipes';
+import { answer } from '~~/utils/assistant';
+import { DEFAULT_PROFILE, clampKcal, proteinTarget } from '~~/utils/profile';
+import type { AIResponse, Profile } from '~~/types/app';
 
-const config = useRuntimeConfig();
+/**
+ * POST /api/ai/chat
+ *
+ * - With OPENAI_API_KEY set: the model answers, grounded in the recipe catalog
+ *   (it may only recommend recipe IDs we give it).
+ * - Without a key, or if the call fails: the offline assistant answers from the
+ *   same catalog, so the app is fully usable with zero setup.
+ *
+ * The key is read on the server at request time and never reaches the browser.
+ */
+
+const MAX_MESSAGES = 10;
+const MAX_CONTENT = 500;
+const RATE_LIMIT = 20; // requests
+const RATE_WINDOW_MS = 60_000;
+
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > RATE_LIMIT;
+}
+
+interface ChatBody {
+  messages?: { role?: string; content?: string }[];
+  profile?: Partial<Profile>;
+}
+
+function sanitizeProfile(input: Partial<Profile> | undefined): Profile {
+  const p = { ...DEFAULT_PROFILE, ...(input ?? {}) };
+  const diets = ['omnivore', 'pescatarian', 'vegetarian', 'vegan'] as const;
+  const goals = ['lose', 'maintain', 'gain'] as const;
+  const allergens = ['gluten', 'dairy', 'eggs', 'nuts', 'soy', 'fish', 'shellfish', 'sesame'];
+  return {
+    ...DEFAULT_PROFILE,
+    goal: goals.includes(p.goal as never) ? p.goal : 'maintain',
+    diet: diets.includes(p.diet as never) ? p.diet : 'omnivore',
+    avoid: Array.isArray(p.avoid) ? p.avoid.filter((a) => allergens.includes(a)) : [],
+    kcal: clampKcal(Number(p.kcal) || DEFAULT_PROFILE.kcal),
+    household: Math.min(8, Math.max(1, Math.round(Number(p.household) || 1))),
+    maxMinutes: Math.min(120, Math.max(5, Math.round(Number(p.maxMinutes) || 45))),
+    onboarded: true,
+  };
+}
 
 export default defineEventHandler(async (event) => {
-  const { messages, context } = await readBody(event);
-
-  const apiKey = config.OPENAI_API_KEY;
-
-  // No API key - return mock response
-  if (!apiKey || apiKey === 'sk-your-openai-api-key-here') {
-    return {
-      mock: true,
-      response: getMockResponse(messages),
-    };
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? 'unknown';
+  if (rateLimited(ip)) {
+    throw createError({ statusCode: 429, statusMessage: 'Too many requests' });
   }
 
-  const openai = new OpenAI({ apiKey });
-  const systemPrompt = buildSystemPrompt(context);
+  const body = await readBody<ChatBody>(event);
+  const messages = (body?.messages ?? [])
+    .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .slice(-MAX_MESSAGES)
+    .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content!.slice(0, MAX_CONTENT) }));
 
-  try {
-    const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
-      messages: [{ role: 'system', content: systemPrompt }, ...messages],
-      temperature: 0.7,
-      max_tokens: 1500,
-    });
+  const last = messages[messages.length - 1];
+  if (!last || last.role !== 'user' || !last.content.trim()) {
+    throw createError({ statusCode: 400, statusMessage: 'A user message is required' });
+  }
 
-    const content = completion.choices[0]?.message?.content || '';
-    return { mock: false, response: parseAIResponse(content) };
-  } catch (error) {
-    const err = error as Error;
-    const errorMessage = err?.message || 'AI request failed';
+  const profile = sanitizeProfile(body?.profile);
+  const apiKey = process.env.OPENAI_API_KEY || useRuntimeConfig(event).openaiApiKey;
 
-    // Handle auth errors (invalid key) - fall back to mock
-    if (
-      errorMessage.includes('401') ||
-      errorMessage.includes('Unauthorized') ||
-      errorMessage.includes('invalid_api_key') ||
-      errorMessage.includes('API key')
-    ) {
-      return {
-        mock: true,
-        response: getMockResponse(messages),
-      };
+  if (apiKey && !apiKey.startsWith('sk-your')) {
+    try {
+      const response = await askOpenAI(apiKey, messages, profile);
+      return { response, source: 'openai' as const };
+    } catch (err) {
+      console.error('[mealpilot] OpenAI request failed, using offline assistant:', (err as Error).message);
     }
-
-    // For other errors, still provide mock response instead of failing
-    return {
-      mock: true,
-      response: getMockResponse(messages),
-    };
   }
+
+  return { response: answer(last.content, profile), source: 'offline' as const };
 });
 
-function buildSystemPrompt(context?: {
-  goal?: string;
-  cuisine?: string;
-  budget?: string;
-  time?: string;
-}) {
-  const base = `You are MealPilot, an intelligent AI meal planning assistant. You provide:
-- Personalized meal recommendations with clear reasoning
-- Nutritional insights and health benefits
-- Practical cooking tips and time estimates
-- Budget-conscious alternatives when relevant
+// ───────────── OpenAI ─────────────
 
-Always respond in valid JSON format with this structure:
+const catalogForPrompt = RECIPES.map(
+  (r) =>
+    `${r.id} | ${r.name} | ${r.meal} | ${r.kcal}kcal P${r.protein} C${r.carbs} F${r.fat} | ${r.minutes}min | $${r.cost.toFixed(2)} | ${r.diet} | allergens: ${r.allergens.join(',') || 'none'} | ${r.tags.join(',')}`,
+).join('\n');
+
+function systemPrompt(profile: Profile) {
+  return `You are Pilot, the meal-planning assistant inside MealPilot.
+
+You can ONLY recommend recipes from this catalog (id | name | meal | macros | time | cost | diet | allergens | tags):
+${catalogForPrompt}
+
+User profile: goal=${profile.goal}, diet=${profile.diet}, daily calories=${profile.kcal}, protein target=${proteinTarget(profile)}g, avoid allergens=${profile.avoid.join(', ') || 'none'}, max cook time=${profile.maxMinutes} min.
+NEVER recommend a recipe that violates the user's diet, allergens or cook-time limit.
+
+Reply with a single JSON object, no prose outside it:
 {
-  "type": "meal_plan" | "insight" | "explanation" | "conversation",
-  "title": "Brief title",
-  "summary": "1-2 sentence overview",
-  "meals": [{ "name": "", "description": "", "calories": 0, "prepTime": "", "tags": [] }],
-  "insights": [{ "label": "", "value": "", "trend": "up" | "down" | "neutral" }],
-  "explanation": "Detailed reasoning if relevant",
-  "followUp": ["Suggested follow-up question 1", "Question 2"]
+  "type": "recommendations" | "week_plan" | "explainer" | "conversation",
+  "title": string (max 60 chars),
+  "summary": string (1-2 sentences),
+  "recipeIds": string[] (0-5 ids copied exactly from the catalog),
+  "explanation": string (optional, why you chose these),
+  "followUp": string[] (up to 3 short suggested questions),
+  "action": { "type": "generate_week", "label": "Generate my week" } (only if the user asks for a weekly plan)
+}
+Be concise and practical. You are not a doctor; for medical conditions suggest consulting a professional.`;
 }
 
-Be concise, helpful, and data-driven. Explain WHY you suggest things.`;
+async function askOpenAI(
+  apiKey: string,
+  messages: { role: 'user' | 'assistant'; content: string }[],
+  profile: Profile,
+): Promise<AIResponse> {
+  const openai = new OpenAI({ apiKey, timeout: 20_000, maxRetries: 1 });
+  const completion = await openai.chat.completions.create({
+    model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
+    temperature: 0.5,
+    max_tokens: 700,
+    response_format: { type: 'json_object' },
+    messages: [{ role: 'system', content: systemPrompt(profile) }, ...messages],
+  });
 
-  if (context) {
-    const parts = [];
-    if (context.goal) parts.push(`User goal: ${context.goal}`);
-    if (context.cuisine) parts.push(`Preferred cuisine: ${context.cuisine}`);
-    if (context.budget) parts.push(`Budget: ${context.budget}`);
-    if (context.time) parts.push(`Available time: ${context.time}`);
-    if (parts.length) return `${base}\n\nUser context:\n${parts.join('\n')}`;
+  const raw = completion.choices[0]?.message?.content ?? '';
+  const data = JSON.parse(raw) as Partial<AIResponse>;
+  if (typeof data.summary !== 'string' || !data.summary.trim()) {
+    throw new Error('Model returned an unusable response');
   }
-  return base;
-}
 
-function parseAIResponse(content: string) {
-  try {
-    const jsonMatch = content.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      return JSON.parse(jsonMatch[0]);
-    }
-  } catch {
-    // fallback to text
-  }
-  return { type: 'conversation', summary: content, followUp: [] };
-}
+  // Never trust model output: keep only real, profile-safe recipe IDs.
+  const recipeIds = (Array.isArray(data.recipeIds) ? data.recipeIds : [])
+    .filter((id): id is string => typeof id === 'string' && id in RECIPES_BY_ID)
+    .slice(0, 5);
 
-function getMockResponse(messages: { role: string; content: string }[]) {
-  const lastMessage =
-    messages[messages.length - 1]?.content?.toLowerCase() || '';
-
-  if (lastMessage.includes('breakfast') || lastMessage.includes('morning')) {
-    return {
-      type: 'meal_plan',
-      title: 'Energizing Breakfast Ideas',
-      summary: 'Start your day with balanced nutrition for sustained energy.',
-      meals: [
-        {
-          name: 'Greek Yogurt Parfait',
-          description: 'Layer yogurt, granola, and fresh berries',
-          calories: 350,
-          prepTime: '5 min',
-          tags: ['quick', 'protein'],
-        },
-        {
-          name: 'Avocado Toast',
-          description: 'Whole grain bread with smashed avocado and poached egg',
-          calories: 420,
-          prepTime: '10 min',
-          tags: ['filling', 'healthy fats'],
-        },
-        {
-          name: 'Overnight Oats',
-          description: 'Oats soaked in almond milk with chia seeds',
-          calories: 380,
-          prepTime: '5 min prep',
-          tags: ['meal-prep', 'fiber'],
-        },
-      ],
-      insights: [
-        { label: 'Protein intake', value: '25g avg', trend: 'up' },
-        { label: 'Prep time', value: 'Under 10 min', trend: 'neutral' },
-      ],
-      explanation:
-        'These options prioritize protein and fiber to keep you full until lunch while being quick to prepare.',
-      followUp: [
-        'Show me lunch ideas that pair well',
-        'I need something with more protein',
-        'Any vegan alternatives?',
-      ],
-    };
-  }
+  const types: AIResponse['type'][] = ['recommendations', 'week_plan', 'explainer', 'conversation'];
+  const action =
+    data.action?.type === 'generate_week'
+      ? { type: 'generate_week' as const, label: 'Generate my week' }
+      : undefined;
 
   return {
-    type: 'meal_plan',
-    title: 'Balanced Daily Meal Plan',
-    summary: 'A complete day of nutritious, easy-to-prepare meals.',
-    meals: [
-      {
-        name: 'Mediterranean Bowl',
-        description: 'Quinoa, chickpeas, cucumber, feta, and lemon dressing',
-        calories: 520,
-        prepTime: '15 min',
-        tags: ['lunch', 'vegetarian'],
-      },
-      {
-        name: 'Grilled Salmon',
-        description: 'With roasted vegetables and brown rice',
-        calories: 580,
-        prepTime: '25 min',
-        tags: ['dinner', 'omega-3'],
-      },
-      {
-        name: 'Green Smoothie',
-        description: 'Spinach, banana, almond butter, and oat milk',
-        calories: 280,
-        prepTime: '5 min',
-        tags: ['snack', 'vitamins'],
-      },
-    ],
-    insights: [
-      { label: 'Daily calories', value: '1,800', trend: 'neutral' },
-      { label: 'Protein', value: '85g', trend: 'up' },
-      { label: 'Prep time total', value: '45 min', trend: 'down' },
-    ],
-    explanation:
-      'This plan balances macronutrients across meals, with emphasis on whole foods and lean proteins.',
-    followUp: [
-      'Adjust for weight loss goal',
-      'Show vegetarian alternatives',
-      'I have only 30 minutes total',
-    ],
+    type: types.includes(data.type as AIResponse['type']) ? (data.type as AIResponse['type']) : 'conversation',
+    title: String(data.title ?? 'Pilot').slice(0, 80),
+    summary: data.summary.slice(0, 600),
+    recipeIds,
+    explanation: typeof data.explanation === 'string' ? data.explanation.slice(0, 600) : undefined,
+    followUp: Array.isArray(data.followUp)
+      ? data.followUp.filter((f): f is string => typeof f === 'string').slice(0, 3)
+      : undefined,
+    action,
   };
 }

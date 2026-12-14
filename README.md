@@ -1,368 +1,94 @@
 # MealPilot
 
-**AI-powered meal planning — no accounts, no complexity.**
+**Plan the week. Shop once. Eat well.**
 
-Get personalized meal recommendations in seconds. Simply describe your goals, preferences, or ask any nutrition question, and let AI create a tailored plan for you.
+MealPilot builds a balanced week of meals around your calories, protein and dietary needs, turns it into a single shopping list sorted by aisle, and includes an assistant that answers from the same recipe catalog. It runs entirely in the browser: no account, no database.
 
-![Nuxt 3](https://img.shields.io/badge/Nuxt-3.x-00DC82?logo=nuxt.js)
-![Vue 3](https://img.shields.io/badge/Vue-3.x-4FC08D?logo=vue.js)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.x-06B6D4?logo=tailwindcss)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-412991?logo=openai)
-
----
+![MealPilot weekly planner](docs/screenshots/planner.png)
 
 ## Features
 
-| Feature             | Description                                                                    |
-| ------------------- | ------------------------------------------------------------------------------ |
-| **AI-Powered**      | Intelligent meal recommendations using GPT-4o with contextual understanding    |
-| **Demo Mode**       | Works without API key — shows sample results with clear "Demo Mode" indicators |
-| **Instant Results** | Get complete meal plans in seconds, not hours of research                      |
-| **Goal-Focused**    | Weight loss, muscle gain, maintenance, energy — adapts to your needs           |
-| **Budget Aware**    | Specify your budget and get meals that fit your wallet                         |
-| **Time Conscious**  | Quick meals for busy days, or leisurely cooking when you have time             |
-| **Context Chips**   | One-click filters for vegetarian, high-protein, quick meals, and more          |
-| **Query History**   | Local storage keeps your past queries — no account needed                      |
-| **Privacy First**   | No accounts, no tracking, no database — everything stays on your device        |
+| | |
+|---|---|
+| **Weekly planner** | Generates 28 meals (breakfast, lunch, dinner, snack × 7 days) and sizes portions in quarter-servings so every day lands within a couple of percent of your calorie target (the tests guarantee under 6%). Swap, lock, resize or remove any meal, or reshuffle the week and keep what you locked. |
+| **Profile-aware** | Goal, eating style (vegan → anything), allergens, calories, household size and max cook time. Diet and allergies are hard constraints: they are never relaxed, not even for a locked meal. |
+| **Recipe library** | 32 recipes with macros, per-serving cost, ingredients and method. Search by name, cuisine or ingredient; filter by meal and tags; save favorites. |
+| **Smart shopping list** | Ingredients merged across recipes, scaled to household and portions, grouped by aisle, with tick-off progress, your own extra items, copy and print. |
+| **Assistant ("Pilot")** | Understands meal type, diet, time, budget, cuisine, ingredients and nutrition questions. Answers are recipe cards you can add to the plan, with a "Why these?" explanation. |
+| **Local-first** | Profile, plan, favorites, list and history persist in `localStorage`. |
 
----
+<p>
+  <img src="docs/screenshots/recipe.png" width="49%" alt="Recipe detail with add-to-plan" />
+  <img src="docs/screenshots/groceries.png" width="49%" alt="Shopping list grouped by aisle" />
+</p>
+<p>
+  <img src="docs/screenshots/assistant.png" width="49%" alt="Assistant answering a question with recipe cards" />
+  <img src="docs/screenshots/mobile-planner.png" width="22%" alt="Mobile planner" />
+</p>
 
-## Demo Mode
+## The assistant
 
-**No API key? No problem!**
+Pilot is grounded in the recipe catalog, so it can't recommend something the app can't plan or shop for.
 
-MealPilot gracefully handles missing or invalid API keys:
+- **No API key (default):** an offline engine parses the request (meal, diet, time, budget, cuisine, ingredient, protein/light/cheap intent), filters and ranks the catalog, relaxes soft constraints if nothing matches, and explains its reasoning. Diet and allergies are never relaxed.
+- **With `OPENAI_API_KEY`:** the server sends the catalog and your profile to the model and asks for JSON. Returned recipe IDs are validated against the catalog; if the call fails or returns something unusable, the offline engine answers instead.
 
-- Automatically falls back to realistic mock responses
-- Shows a clear **"Demo Mode"** banner at the top of the chat
-- Each response displays a **"Sample Result"** badge
-- Perfect for testing, development, and portfolio demos
+The key is read on the server at request time and never reaches the client bundle. The API route validates input, caps message length and rate-limits per IP (20 requests/minute).
 
-No 401 errors, no broken UI — just a smooth experience.
+> Chat messages are only sent to OpenAI if you configure a key. Plans and profiles never leave the browser.
 
----
+## Tech stack
 
-## Tech Stack
+Nuxt 3 · Vue 3 (Composition API, `<script setup>`) · TypeScript (strict) · Tailwind CSS 4 · Nitro server route · Vitest · OpenAI SDK (optional)
 
-| Layer         | Technology                                                            |
-| ------------- | --------------------------------------------------------------------- |
-| **Framework** | [Nuxt 3](https://nuxt.com/) (Vue 3 + Nitro)                           |
-| **Styling**   | [Tailwind CSS v4](https://tailwindcss.com/) with custom design tokens |
-| **AI**        | [OpenAI GPT-4o](https://openai.com/) with structured JSON responses   |
-| **Language**  | TypeScript (strict mode)                                              |
-| **State**     | Vue Reactivity + Local Storage                                        |
-| **Build**     | Vite                                                                  |
-| **Server**    | Nitro (edge-ready)                                                    |
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 18+
-- npm, pnpm, or yarn
-
-### Installation
+## Getting started
 
 ```bash
-
-# Clone the repository
-
-git clone https://github.com/yourusername/mealpilot.git
-cd mealpilot
-
-# Install dependencies
-
 npm install
-
-# Set up environment variables
-
-cp .env.example .env
-
-# (Optional) Add your OpenAI API key to .env
-
-# Without it, the app runs in demo mode
-
-# Start development server
-
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Open **http://localhost:3000** in your browser.
+Optional: copy `.env.example` to `.env` and add an `OPENAI_API_KEY`.
 
----
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `node .output/server/index.mjs` | Production build and server |
+| `npm test` | Unit tests (planner, groceries, assistant, catalog integrity) |
+| `npm run typecheck` | `vue-tsc` over the whole project |
 
-## Environment Variables
-
-| Variable         | Description                               | Required                        |
-| ---------------- | ----------------------------------------- | ------------------------------- |
-| `OPENAI_API_KEY` | Your OpenAI API key for real AI responses | No (demo mode works without it) |
-
-### Getting an API Key
-
-1. Go to [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-2. Create a new API key
-3. Add it to your `.env` file:
-   ```
-   OPENAI_API_KEY=sk-your-key-here
-   ```
-
----
-
-## Project Structure
+## How it's built
 
 ```
-MealPilot/
-├── assets/
-│   └── css/
-│       └── main.css          # Global styles, Tailwind imports, animations
-
-├── composables/
-│   ├── useAI.ts              # AI chat composable (messages, context, mock mode)
-
-│   └── useHistory.ts         # Local storage history management
-
-├── layouts/
-│   └── default.vue           # Main app layout with header/footer
-
-├── pages/
-│   ├── index.vue             # Landing page with hero & features
-
-│   ├── chat.vue              # AI chat interface with context chips
-
-│   └── history.vue           # Query history browser
-
-├── server/
-│   └── api/
-│       └── ai/
-│           └── chat.post.ts  # AI endpoint (OpenAI + mock fallback)
-
-├── types/
-│   └── ai.ts                 # TypeScript interfaces for AI responses
-
-├── public/                   # Static assets
-
-├── nuxt.config.ts            # Nuxt configuration
-
-├── package.json
-├── tsconfig.json
-└── .env.example              # Environment template
-
+data/         Recipe + ingredient catalog (single source of truth for units and aisles)
+utils/        Pure, framework-free logic: planner, groceries, assistant, profile math
+composables/  App state (useState) and actions: usePlanner, useGroceries, useAssistant…
+plugins/      persist.client.ts mirrors state to localStorage after hydration
+components/   BaseDialog (native <dialog>), PlannerDay, RecipeCard, ProfileDialog…
+pages/        index, planner, recipes, groceries, assistant
+server/api/   POST /api/ai/chat
+tests/        Vitest suites
 ```
 
----
+Decisions worth knowing:
 
-## API Architecture
+- **Pure core, thin UI.** All planning, scaling and assistant logic lives in `utils/` with no Nuxt imports, so it is unit-tested directly and reused by the server route.
+- **Planner algorithm.** Recipes are scored per slot (closeness to the slot's calorie share, protein density, variety, favorites) and picked from the top three with a seeded PRNG. Each day is then portioned: a shared factor, a quarter-serving refinement pass, and, when even maximum portions can't reach the target, an upgrade to a larger recipe.
+- **Backend-ready.** State is `useState` plus one persistence plugin. To add a real backend, replace the plugin with API calls; pages and components don't change.
+- **Hydration-safe persistence.** localStorage is read only after the first page finishes hydrating (`app:suspense:resolve`), so server and client markup always match.
+- **Accessibility.** Native `<dialog>` (focus trap, Esc, focus restore), visible focus rings, `aria-pressed` toggles, live regions, skip link, `prefers-reduced-motion` support. Pages pass an automated axe audit (WCAG 2.1 AA).
+- **Responsive.** Seven-column week on large screens, day tabs on tablet/phone, bottom tab bar and bottom-sheet dialogs on mobile.
 
-### POST `/api/ai/chat`
+## Testing
 
-**Request:**
-
-```json
-{
-  "messages": [{ "role": "user", "content": "Plan a high-protein breakfast" }],
-  "context": {
-    "goal": "muscle_gain",
-    "time": "quick",
-    "dietary": ["high_protein"]
-  }
-}
-```
-
-**Response:**
-
-```json
-{
-  "mock": false,
-  "response": {
-    "type": "meal_plan",
-    "title": "High-Protein Breakfast Ideas",
-    "summary": "Start your day with 30g+ protein for muscle recovery.",
-    "meals": [
-      {
-        "name": "Greek Yogurt Parfait",
-        "description": "Layer yogurt, granola, and berries",
-        "calories": 350,
-        "prepTime": "5 min",
-        "tags": ["quick", "protein"]
-      }
-    ],
-    "insights": [{ "label": "Protein", "value": "32g", "trend": "up" }],
-    "followUp": ["Show me lunch ideas", "Add vegan options"]
-  }
-}
-```
-
-### Response Types
-
-| Type           | Description                                 |
-| -------------- | ------------------------------------------- |
-| `meal_plan`    | Full meal suggestions with nutritional info |
-| `insight`      | Nutritional analysis and recommendations    |
-| `explanation`  | Educational content about nutrition         |
-| `conversation` | General Q&A responses                       |
-
----
-
-## Key Components
-
-### `useAI` Composable
-
-```typescript
-const ai = useAI()
-
-// State
-ai.messages        // Ref<ChatMessage[]> - conversation history
-ai.isLoading       // Ref<boolean> - loading state
-ai.error           // Ref<string | null> - error message
-ai.isMockMode      // Ref<boolean> - true when using demo data
-ai.context         // Ref<UserContext> - user preferences
-
-// Methods
-ai.sendMessage(content: string)           // Send a message
-ai.setContext(context: Partial<UserContext>) // Update preferences
-ai.clearConversation()                    // Reset chat
-```
-
-### `useHistory` Composable
-
-```typescript
-const history = useHistory();
-
-history.entries; // Ref<HistoryEntry[]> - past queries
-history.load(); // Load from localStorage
-history.remove(id); // Delete an entry
-history.clear(); // Clear all history
-```
-
----
-
-## Design System
-
-### Color Palette
-
-| Token             | Value                   | Usage                  |
-| ----------------- | ----------------------- | ---------------------- |
-| `--color-primary` | `#16a34a` (green-600)   | Primary actions, brand |
-| `--color-accent`  | `#4285f4` (Google blue) | Links, accents         |
-| `--color-muted`   | `#5f6368`               | Secondary text         |
-| `--color-surface` | `#f8f9fa`               | Card backgrounds       |
-
-### Animations
-
-- `animate-fade-in` — Subtle fade with upward motion
-- `animate-slide-up` — More pronounced slide entrance
-- `stagger-1` through `stagger-4` — Delayed animations for sequences
-
-### Component Classes
-
-```css
-.btn              /* Base button */
-.btn-primary      /* Green primary button */
-.btn-outline      /* Outlined button */
-.btn-ghost        /* Text-only button */
-.chip             /* Filter chip */
-.chip-active      /* Selected chip state */
-.card             /* Content card */
-.container-page   /* Max-width container with padding */
-```
-
----
-
-## Available Scripts
-
-```bash
-npm run dev        # Start development server (http://localhost:3000)
-
-npm run build      # Build for production
-
-npm run preview    # Preview production build locally
-
-npm run generate   # Generate static site
-
-npm run postinstall # Regenerate Nuxt types
-
-```
-
----
+`npm test` runs 26 unit tests, including a property-style check that every generated day lands within 6% of the calorie target across five targets × 25 seeds, and that diet, allergies and cook-time limits are never violated. The user flows (generate, lock, swap, portion, persistence, grocery list, assistant, profile) were also verified end-to-end in a real browser against the production build.
 
 ## Deployment
 
-### Vercel (Recommended)
+It is a standard Nuxt/Nitro app. On Netlify or Vercel the preset is detected automatically; elsewhere, `npm run build` then `node .output/server/index.mjs`. Set `OPENAI_API_KEY` in the host's environment to enable the model-backed assistant.
 
-```bash
-npm install -g vercel
-vercel
-```
+## Limitations
 
-Add `OPENAI_API_KEY` in Vercel's environment variables settings.
-
-### Node.js Server
-
-```bash
-npm run build
-node .output/server/index.mjs
-```
-
-### Static Hosting
-
-```bash
-npm run generate
-
-# Deploy .output/public/ to any static host
-
-```
-
----
-
-## Browser Support
-
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
----
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## Roadmap
-
-- [ ] Meal plan export (PDF, calendar)
-- [ ] Ingredient shopping lists
-- [ ] Recipe details with instructions
-- [ ] Nutritional tracking dashboard
-- [ ] Meal plan sharing
-- [ ] Voice input support
-
----
-
-## License
-
-MIT
-
----
-
-<p align="center">
-  <strong>MealPilot</strong> — Eat smarter, live better.
-  <br>
-  Built with Nuxt 3 + Vue 3 + Tailwind CSS + OpenAI
-</p>
-
----
-
-## Maintenance
-
-Last maintenance update: <!--LAST_UPDATED-->2026-07-11<!--/LAST_UPDATED-->
+- Nutrition values and costs are estimates for planning, not medical or dietetic advice.
+- The catalog is small by design (32 recipes), and very restrictive profiles will see repeats.
+- Data is per-browser; there is no sync between devices.
